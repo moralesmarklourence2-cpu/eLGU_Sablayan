@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" width="220" height="220">
+  <defs>
+    <linearGradient id="g4" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#59DFD4"/>
+      <stop offset="100%" stop-color="#139B9C"/>
+    </linearGradient>
+  </defs>
+  <!-- PLACEHOLDER SERVICE MODULE LOGO: eNews — Replace with official eNews logo -->
+  <rect x="14" y="14" width="192" height="192" rx="34" fill="#081B30" stroke="url(#g4)" stroke-width="4"/>
+  <circle cx="110" cy="110" r="16" fill="#D4AF37"/>
+  <path d="M84 84 A38 38 0 0 0 84 136" fill="none" stroke="#59DFD4" stroke-width="4" stroke-linecap="round"/>
+  <path d="M136 84 A38 38 0 0 1 136 136" fill="none" stroke="#59DFD4" stroke-width="4" stroke-linecap="round"/>
+  <path d="M64 64 A66 66 0 0 0 64 156" fill="none" stroke="#E8EEF2" stroke-width="3.5" stroke-linecap="round" opacity="0.8"/>
+  <path d="M156 64 A66 66 0 0 1 156 156" fill="none" stroke="#E8EEF2" stroke-width="3.5" stroke-linecap="round" opacity="0.8"/>
+</svg>

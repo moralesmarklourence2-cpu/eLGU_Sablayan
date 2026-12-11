@@ -1,0 +1,654 @@
+@font-face {
+  font-family: 'Montserrat';
+  src: url('/assets/fonts/Montserrat-ExtraBold.ttf') format('truetype');
+  font-weight: 800;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Montserrat';
+  src: url('/assets/fonts/Montserrat-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Montserrat';
+  src: url('/assets/fonts/Montserrat-Medium.ttf') format('truetype');
+  font-weight: 500;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Montserrat';
+  src: url('/assets/fonts/Montserrat-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('/assets/fonts/JetBrainsMono-Medium.ttf') format('truetype');
+  font-weight: 500;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('/assets/fonts/JetBrainsMono-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+}
+
+:root {
+  --midnight-navy: #081B30;
+  --deep-black-navy: #030A14;
+  --digital-teal: #139B9C;
+  --electric-cyan: #59DFD4;
+  --warm-gold: #D4AF37;
+  --soft-white: #E8EEF2;
+  --glass-bg: rgba(8, 27, 48, 0.54);
+  --glass-border: rgba(89, 223, 212, 0.32);
+  --gold-border: rgba(212, 175, 55, 0.48);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--deep-black-navy);
+  color: var(--soft-white);
+  font-family: 'Montserrat', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+#root-comp {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 48%, #0C2542 0%, #051120 55%, #030A14 100%);
+}
+
+#three-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: 1;
+}
+
+/* Logical 1920x1080 HUD stage scaled crisply to 1080p or 4K */
+#stage {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1920px;
+  height: 1080px;
+  transform-origin: 0 0;
+  z-index: 5;
+  pointer-events: none;
+}
+
+/* Subtle cinematic vignette + ambient pulse overlay */
+#vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, transparent 52%, rgba(3, 10, 20, 0.72) 100%);
+  z-index: 2;
+  pointer-events: none;
+}
+
+#pulse-overlay {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background: radial-gradient(circle at 50% 50%, rgba(89, 223, 212, 0.38) 0%, rgba(212, 175, 55, 0.22) 32%, transparent 72%);
+  mix-blend-mode: screen;
+  z-index: 4;
+  pointer-events: none;
+}
+
+#gold-flash {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background: radial-gradient(circle at 50% 50%, rgba(246, 223, 142, 0.65) 0%, rgba(212, 175, 55, 0.28) 38%, transparent 75%);
+  mix-blend-mode: screen;
+  z-index: 9;
+  pointer-events: none;
+}
+
+/* Persistent refined HUD corner framing (title-safe) */
+.hud-frame {
+  position: absolute;
+  inset: 44px 64px;
+  z-index: 6;
+  opacity: 0;
+}
+
+.hud-corner {
+  position: absolute;
+  width: 34px;
+  height: 34px;
+  border-color: rgba(89, 223, 212, 0.45);
+  border-style: solid;
+}
+.hud-corner.tl { top: 0; left: 0; border-width: 2px 0 0 2px; }
+.hud-corner.tr { top: 0; right: 0; border-width: 2px 2px 0 0; }
+.hud-corner.bl { bottom: 0; left: 0; border-width: 0 0 2px 2px; }
+.hud-corner.br { bottom: 0; right: 0; border-width: 0 2px 2px 0; }
+
+.hud-top-bar {
+  position: absolute;
+  top: 8px;
+  left: 48px;
+  right: 48px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  letter-spacing: 2.5px;
+  color: rgba(232, 238, 242, 0.62);
+  text-transform: uppercase;
+}
+
+.hud-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--electric-cyan);
+  box-shadow: 0 0 10px var(--electric-cyan);
+  margin-right: 10px;
+  vertical-align: middle;
+}
+
+/* Shared Scene Layer */
+.scene-layer {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  padding: 96px 140px;
+}
+
+/* Scene 01: Intelligent System Acknowledgment */
+.ack-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 24px;
+}
+
+.ack-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 28px;
+  border-radius: 999px;
+  background: rgba(19, 155, 156, 0.16);
+  border: 1.5px solid rgba(89, 223, 212, 0.65);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 18px;
+  letter-spacing: 5px;
+  color: var(--electric-cyan);
+  box-shadow: 0 0 28px rgba(89, 223, 212, 0.24);
+  opacity: 0;
+}
+
+.ack-title {
+  font-size: 86px;
+  font-weight: 800;
+  letter-spacing: 10px;
+  color: var(--soft-white);
+  text-shadow: 0 0 42px rgba(89, 223, 212, 0.42), 0 8px 32px rgba(0, 0, 0, 0.65);
+  opacity: 0;
+}
+
+.ack-sub {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 22px;
+  letter-spacing: 6px;
+  color: var(--warm-gold);
+  text-shadow: 0 0 22px rgba(212, 175, 55, 0.45);
+  opacity: 0;
+}
+
+.ack-scan-line {
+  width: 620px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--electric-cyan), var(--warm-gold), var(--electric-cyan), transparent);
+  box-shadow: 0 0 18px var(--electric-cyan);
+  opacity: 0;
+}
+
+/* Scene 02: Digital Awakening */
+.awakening-wrap {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+}
+
+.awakening-kicker {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 18px;
+  letter-spacing: 7px;
+  color: var(--electric-cyan);
+  text-transform: uppercase;
+  opacity: 0;
+}
+
+.awakening-title {
+  font-size: 94px;
+  font-weight: 800;
+  letter-spacing: 6px;
+  line-height: 1.06;
+  background: linear-gradient(180deg, #FFFFFF 0%, #E8EEF2 55%, #A7E9E3 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 10px 30px rgba(3, 10, 20, 0.85));
+  opacity: 0;
+}
+
+.awakening-divider {
+  width: 280px;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--warm-gold), transparent);
+  opacity: 0;
+}
+
+.awakening-location {
+  font-size: 32px;
+  font-weight: 500;
+  letter-spacing: 9px;
+  color: var(--warm-gold);
+  text-shadow: 0 0 24px rgba(212, 175, 55, 0.35);
+  opacity: 0;
+}
+
+.awakening-province {
+  font-size: 22px;
+  font-weight: 500;
+  letter-spacing: 11px;
+  color: rgba(232, 238, 242, 0.82);
+  opacity: 0;
+}
+
+/* Scenes 03-07: Individual Service Reveals (Left/Right Asymmetric Editorial Glass Layout) */
+.service-layout {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding-left: 60px;
+}
+
+.service-layout.align-right {
+  justify-content: flex-end;
+  padding-left: 0;
+  padding-right: 60px;
+}
+
+.service-glass-card {
+  width: 760px;
+  padding: 52px 56px;
+  border-radius: 28px;
+  background: linear-gradient(135deg, rgba(8, 27, 48, 0.78) 0%, rgba(5, 16, 31, 0.66) 100%);
+  border: 1.5px solid rgba(89, 223, 212, 0.38);
+  box-shadow:
+    0 24px 64px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 0 42px rgba(19, 155, 156, 0.18);
+  backdrop-filter: blur(18px);
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  position: relative;
+  overflow: hidden;
+}
+
+.service-glass-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--electric-cyan), var(--warm-gold), transparent);
+}
+
+.service-header-row {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.service-logo-wrap {
+  width: 116px;
+  height: 116px;
+  border-radius: 24px;
+  background: rgba(3, 10, 20, 0.68);
+  border: 1.5px solid rgba(212, 175, 55, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  flex-shrink: 0;
+  box-shadow: 0 0 28px rgba(89, 223, 212, 0.22);
+}
+
+.service-logo-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.service-index {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 16px;
+  letter-spacing: 4px;
+  color: var(--electric-cyan);
+  margin-bottom: 6px;
+}
+
+.service-name {
+  font-size: 74px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  line-height: 1;
+  color: var(--soft-white);
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.5);
+}
+
+.service-rule {
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(212, 175, 55, 0.7), rgba(89, 223, 212, 0.35), transparent);
+}
+
+.service-subtitle {
+  font-size: 25px;
+  font-weight: 500;
+  letter-spacing: 5px;
+  color: var(--warm-gold);
+  text-transform: uppercase;
+}
+
+.service-telemetry {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 14px;
+  letter-spacing: 2.5px;
+  color: rgba(232, 238, 242, 0.72);
+}
+
+.status-badge {
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(89, 223, 212, 0.14);
+  border: 1px solid rgba(89, 223, 212, 0.55);
+  color: var(--electric-cyan);
+  font-weight: 500;
+}
+
+/* Scene 08: Unified Digital Ecosystem */
+.eco-wrap {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 0 10px;
+}
+
+.eco-headline {
+  text-align: center;
+  opacity: 0;
+}
+
+.eco-title-main {
+  font-size: 66px;
+  font-weight: 800;
+  letter-spacing: 6px;
+  color: var(--soft-white);
+  text-shadow: 0 6px 32px rgba(0, 0, 0, 0.7);
+}
+
+.eco-title-gold {
+  font-size: 40px;
+  font-weight: 700;
+  letter-spacing: 8px;
+  color: var(--warm-gold);
+  margin-top: 8px;
+  text-shadow: 0 0 28px rgba(212, 175, 55, 0.42);
+}
+
+.eco-nodes-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+  width: 100%;
+  margin-bottom: 18px;
+}
+
+.eco-node {
+  width: 280px;
+  padding: 24px 20px;
+  border-radius: 22px;
+  background: rgba(8, 27, 48, 0.76);
+  border: 1.5px solid rgba(89, 223, 212, 0.42);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45), 0 0 24px rgba(19, 155, 156, 0.18);
+  backdrop-filter: blur(14px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  opacity: 0;
+}
+
+.eco-node img {
+  width: 74px;
+  height: 74px;
+  object-fit: contain;
+}
+
+.eco-node-name {
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: var(--soft-white);
+}
+
+.eco-node-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 1.8px;
+  color: var(--electric-cyan);
+  text-align: center;
+}
+
+/* Scene 09: Grand Finale (Holdable Official Launch Frame) */
+.finale-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 26px;
+}
+
+.finale-logos {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 54px;
+  opacity: 0;
+}
+
+.finale-seal {
+  width: 176px;
+  height: 176px;
+  filter: drop-shadow(0 0 32px rgba(212, 175, 55, 0.45));
+}
+
+.finale-divider-v {
+  width: 2px;
+  height: 110px;
+  background: linear-gradient(180deg, transparent, var(--warm-gold), transparent);
+}
+
+.finale-elgu {
+  height: 116px;
+  width: auto;
+  filter: drop-shadow(0 0 28px rgba(89, 223, 212, 0.38));
+}
+
+.finale-title {
+  font-size: 84px;
+  font-weight: 800;
+  letter-spacing: 7px;
+  line-height: 1.08;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F4E7BC 58%, #D4AF37 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 8px 34px rgba(0, 0, 0, 0.85));
+  opacity: 0;
+}
+
+.finale-tagline {
+  font-size: 26px;
+  font-weight: 500;
+  letter-spacing: 7px;
+  color: var(--electric-cyan);
+  text-shadow: 0 0 22px rgba(89, 223, 212, 0.42);
+  opacity: 0;
+}
+
+.finale-badge {
+  margin-top: 8px;
+  padding: 16px 46px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(212, 175, 55, 0.22), rgba(212, 175, 55, 0.36), rgba(212, 175, 55, 0.22));
+  border: 2px solid var(--warm-gold);
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: 8px;
+  color: #FFF7DC;
+  box-shadow: 0 0 38px rgba(212, 175, 55, 0.42), inset 0 0 20px rgba(212, 175, 55, 0.2);
+  opacity: 0;
+}
+
+.finale-services-strip {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  margin-top: 12px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 16px;
+  letter-spacing: 3px;
+  color: rgba(232, 238, 242, 0.78);
+  opacity: 0;
+}
+
+.finale-services-strip span.sep {
+  color: var(--warm-gold);
+}
+
+/* Light presentation surfaces preserve the original colors of each service mark. */
+.service-glass-card {
+  width: 690px; gap: 28px; padding: 50px 56px;
+  background: linear-gradient(122deg, #122e46f5, #091a2df2);
+  border-radius: 8px; border-color: #6895a380;
+}
+.service-index { color: #98e9df; font-size: 19px; letter-spacing: 4px; }
+.service-logo-wrap {
+  width: 100%; height: 170px; border: 0; padding: 25px 32px;
+  border-radius: 4px; background: #f7f9fc; box-shadow: none;
+}
+.service-logo-wrap img, .eco-node img { mix-blend-mode: multiply; }
+.service-subtitle { color: #fff0c7; font-size: 32px; letter-spacing: 2px; line-height: 1.25; }
+.eco-node { background: #f7f9fc; border-radius: 6px; gap: 18px; padding: 22px 18px; }
+.eco-node img { width: 220px; height: 76px; }
+.eco-node-tag { color: #244559; font-size: 15px; letter-spacing: 1px; }
+.finale-logos {
+  background: #f7f9fc; border-radius: 100px; gap: 28px; padding: 14px 48px 14px 20px;
+}
+.finale-seal { width: 126px; height: 126px; object-fit: contain; filter: none; }
+.finale-elgu { width: 222px; height: auto; filter: none; }
+.finale-divider-v { height: 64px; background: #bdc9cc; }
+.finale-title { max-width: 1420px; font-size: 92px; letter-spacing: 2px; }
+
+/* Leave the center of the stage open for the illuminated municipal seal. */
+#scene-01 .ack-card { margin-top: 465px; gap: 17px; }
+#scene-01 .ack-title { font-size: 60px; letter-spacing: 5px; }
+#scene-01 .ack-sub { font-size: 18px; letter-spacing: 4px; }
+#scene-02 { align-items: flex-start; }
+#scene-02 .awakening-wrap { align-items: flex-start; text-align: left; width: 600px; }
+#scene-02 .awakening-kicker, #scene-02 .awakening-title, #scene-02 .awakening-divider,
+#scene-02 .awakening-location, #scene-02 .awakening-province { opacity: 1; }
+#scene-02 .awakening-title { font-size: 56px; }
+#scene-02 .awakening-location { font-size: 22px; letter-spacing: 4px; }
+#scene-02 .awakening-province { font-size: 16px; letter-spacing: 5px; }
+
+.service-layout { padding-left: 0; }
+.service-layout.align-right { padding-right: 0; }
+.service-glass-card {
+  width: 540px;
+  padding: 35px 38px;
+  gap: 24px;
+  background: linear-gradient(122deg, #122e46fa, #091a2df8);
+  backdrop-filter: none;
+}
+.service-logo-wrap { height: 124px; }
+.service-subtitle { font-size: 26px; }
+.service-showcase {
+  position: absolute;
+  left: 1220px;
+  top: 212px;
+  width: 565px;
+  height: 656px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  padding: 20px;
+  background: linear-gradient(145deg, #112d43f5, #071321fc);
+  border: 1px solid #619cae99;
+  box-shadow: 0 24px 62px #010812b0, inset 0 3px #bbede5a0;
+}
+.service-layout.align-right + .service-showcase { left: 135px; }
+.service-showcase img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+.service-showcase-news {
+  display: grid;
+  grid-template-rows: auto auto;
+  align-content: center;
+  gap: 14px;
+}
+.news-lead { height: 275px; }
+.news-gallery { display: grid; grid-template-columns: repeat(3, 1fr); align-items: start; gap: 10px; }
+.news-gallery img { height: 210px; }
+#scene-09 .finale-wrap { margin-top: 402px; gap: 16px; }
+#scene-09 .finale-title { max-width: none; font-size: 72px; }
+#scene-09 .finale-logos { padding: 8px 24px; }
+#scene-09 .finale-elgu { width: 145px; }

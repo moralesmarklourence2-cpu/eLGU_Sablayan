@@ -1,0 +1,21 @@
+{
+  "source": "Avengers quadrilogy title cards The Avengers Age of Ultron Infinity War Endgame.Enhanced HD.mp3",
+  "source_in_sec": 1,
+  "key_impacts_sec": [
+    5.233333333333333,
+    9.0,
+    13.0,
+    17.0,
+    20.0,
+    24.0,
+    28.0,
+    34.13333333333333
+  ],
+  "voiceover_start_sec": 2.05,
+  "voiceover_end_sec": 4.64,
+  "loudness_verification": {
+    "integrated_lufs": "-15.00",
+    "true_peak_dbtp": "-6.11",
+    "lra_lu": "3.10"
+  }
+}

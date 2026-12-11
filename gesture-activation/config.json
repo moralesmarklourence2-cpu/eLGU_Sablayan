@@ -1,0 +1,21 @@
+{
+  "gesture": "Open_Palm",
+  "min_gesture_confidence": 0.5,
+  "hold_duration_sec": 0.0,
+  "max_interruption_sec": 0.25,
+  "max_hands": 2,
+  "camera_index": 0,
+  "camera_width": 1280,
+  "camera_height": 720,
+  "display_index": 0,
+  "fullscreen": true,
+  "prefer_4k": false,
+  "reset_confirm_window_sec": 4.0,
+  "standby_fade_out_sec": 0.35,
+  "model_path": "models/gesture_recognizer.task",
+  "video_path_1080p": "../output/final/eLGU_Sablayan_Digital_Launch_1080p.mp4",
+  "video_path_4k": "../output/final/eLGU_Sablayan_Digital_Launch_Seal_4K.mp4",
+  "final_frame_path": "../output/final/eLGU_Sablayan_Final_Frame_4K.png",
+  "standby_audio_path": "../output/audio/eLGU_Sablayan_Standby_Ambience.wav",
+  "launch_audio_path": "../output/audio/eLGU_Sablayan_Final_Audio.wav"
+}

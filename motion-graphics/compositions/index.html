@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>eLGU Sablayan — Digital Activation Ceremony</title>
+  <link rel="stylesheet" href="../styles/midnight-civic.css" />
+  <script src="../node_modules/gsap/dist/gsap.min.js"></script>
+</head>
+<body>
+  <div
+    id="root-comp"
+    data-composition-id="root"
+    data-width="1920"
+    data-height="1080"
+    data-fps="30"
+    data-duration="38"
+  >
+    <!-- Master Synchronized Audio (48 kHz Stereo, -15 LUFS) -->
+    <audio id="launch-master"
+      src="../../output/audio/eLGU_Sablayan_Final_Audio.wav"
+      data-start="0"
+      data-duration="38"
+      data-volume="1"
+    ></audio>
+
+    <!-- Full-Resolution 3D WebGL Environment -->
+    <canvas id="three-canvas"></canvas>
+
+    <!-- Atmospheric Vignette & Beat Pulses -->
+    <div id="vignette"></div>
+    <div id="pulse-overlay"></div>
+    <div id="gold-flash"></div>
+
+    <!-- Logical 1920x1080 Title-Safe HUD & Typography Stage -->
+    <div id="stage">
+      <!-- Refined Midnight Civic Tech Perimeter HUD -->
+      <div class="hud-frame">
+        <div class="hud-corner tl"></div>
+        <div class="hud-corner tr"></div>
+        <div class="hud-corner bl"></div>
+        <div class="hud-corner br"></div>
+        <div class="hud-top-bar">
+          <div><span class="hud-dot"></span>eLGU  /  SERVICE LAUNCH</div>
+          <div>MUNICIPALITY OF SABLAYAN &bull; OCCIDENTAL MINDORO</div>
+        </div>
+      </div>
+
+      <!-- SCENE 01: INTELLIGENT SYSTEM ACKNOWLEDGMENT (00:00 - 00:05) -->
+      <section id="scene-01" class="scene-layer">
+        <div class="ack-card">
+          <div id="s1-pill" class="ack-status-pill">
+            <span class="hud-dot"></span>GESTURE CONFIRMED
+          </div>
+          <div id="s1-scan" class="ack-scan-line"></div>
+          <h1 id="s1-title" class="ack-title">MAYOR BONG FOUND</h1>
+          <div id="s1-sub" class="ack-sub">eLGU ACTIVATED &bull; INITIALIZING ECOSYSTEM</div>
+        </div>
+      </section>
+
+      <!-- SCENE 02: DIGITAL AWAKENING (00:05 - 00:09) -->
+      <section id="scene-02" class="scene-layer">
+        <div class="awakening-wrap">
+          <div id="s2-kicker" class="awakening-kicker">OFFICIAL DIGITAL LAUNCH</div>
+          <h1 id="s2-title" class="awakening-title">eLGU SERVICES<br />ACTIVATED</h1>
+          <div id="s2-div" class="awakening-divider"></div>
+          <div id="s2-loc" class="awakening-location">MUNICIPALITY OF SABLAYAN</div>
+          <div id="s2-prov" class="awakening-province">OCCIDENTAL MINDORO</div>
+        </div>
+      </section>
+
+      <!-- SCENE 03: eLCR (9–12s) -->
+      <section id="scene-03" class="scene-layer">
+        <div class="service-layout">
+          <div class="service-glass-card">
+            <div class="service-index">SERVICE 01 / 05</div>
+            <div class="service-logo-wrap">
+                <img src="../../assets/service-logos/elcr.png" alt="eLCR Logo" />
+              </div>
+            <div class="service-rule"></div>
+            <div class="service-subtitle">CIVIL REGISTRATION SERVICES</div>
+          </div>
+        </div>
+      <figure class="service-showcase"><img src="../../assets/generated-visuals/eLCR.png" alt="Civil registration transaction screen" /></figure>
+      </section>
+
+      <!-- SCENE 04: BPCO (13–16s) -->
+      <section id="scene-04" class="scene-layer">
+        <div class="service-layout align-right">
+          <div class="service-glass-card">
+            <div class="service-index">SERVICE 02 / 05</div>
+            <div class="service-logo-wrap">
+                <img src="../../assets/service-logos/bpco.png" alt="BPCO Logo" />
+              </div>
+            <div class="service-rule"></div>
+            <div class="service-subtitle">BUILDING PERMIT SERVICES</div>
+          </div>
+        </div>
+      <figure class="service-showcase"><img src="../../assets/generated-visuals/BPCO.png" alt="Building permit application screens" /></figure>
+      </section>
+
+      <!-- SCENE 05: eCedula (17–19s) -->
+      <section id="scene-05" class="scene-layer">
+        <div class="service-layout">
+          <div class="service-glass-card">
+            <div class="service-index">SERVICE 03 / 05</div>
+            <div class="service-logo-wrap">
+                <img src="../../assets/service-logos/ecedula.png" alt="eCedula Logo" />
+              </div>
+            <div class="service-rule"></div>
+            <div class="service-subtitle">COMMUNITY TAX CERTIFICATE SERVICES</div>
+          </div>
+        </div>
+      <figure class="service-showcase"><img src="../../assets/generated-visuals/eCedula.png" alt="Community Tax Certificate illustration" /></figure>
+      </section>
+
+      <!-- SCENE 06: eNews (20–24s) -->
+      <section id="scene-06" class="scene-layer">
+        <div class="service-layout align-right">
+          <div class="service-glass-card">
+            <div class="service-index">SERVICE 04 / 05</div>
+            <div class="service-logo-wrap">
+                <img src="../../assets/service-logos/enews.png" alt="eNews Logo" />
+              </div>
+            <div class="service-rule"></div>
+            <div class="service-subtitle">MUNICIPAL NEWS AND INFORMATION</div>
+          </div>
+        </div>
+      <figure class="service-showcase service-showcase-news"><div class="news-lead"><img src="../../assets/generated-visuals/eNews2.png" alt="Sablayan municipal news page" /></div>
+          <div class="news-gallery"><img src="../../assets/generated-visuals/eNews1.png" alt="Community news photos" />
+            <img src="../../assets/generated-visuals/eNews3.png" alt="Sablayan evening event photos" />
+            <img src="../../assets/generated-visuals/eNews4.png" alt="Sablayan community event photos" /></div></figure>
+      </section>
+
+      <!-- SCENE 07: eGOVpay (24–28s) -->
+      <section id="scene-07" class="scene-layer">
+        <div class="service-layout">
+          <div class="service-glass-card">
+            <div class="service-index">SERVICE 05 / 05</div>
+            <div class="service-logo-wrap">
+                <img src="../../assets/service-logos/egovpay.png" alt="eGOVpay Logo" />
+              </div>
+            <div class="service-rule"></div>
+            <div class="service-subtitle">DIGITAL GOVERNMENT PAYMENTS</div>
+          </div>
+        </div>
+      <figure class="service-showcase"><img src="../../assets/generated-visuals/eGovpay.png" alt="Government payment gateway screen" /></figure>
+      </section>
+
+      <!-- SCENE 08: UNIFIED DIGITAL ECOSYSTEM (00:28 - 00:34) -->
+      <section id="scene-08" class="scene-layer">
+        <div class="eco-wrap">
+          <div id="s8-head" class="eco-headline">
+            <div class="eco-title-main">5 SERVICES.</div>
+            <div class="eco-title-gold">ONE DIGITAL ECOSYSTEM.</div>
+          </div>
+          <div class="eco-nodes-row">
+            <div class="eco-node">
+              <img src="../../assets/service-logos/elcr.png" alt="eLCR" />
+              <div class="eco-node-tag">CIVIL REGISTRATION</div>
+            </div>
+            <div class="eco-node">
+              <img src="../../assets/service-logos/bpco.png" alt="BPCO" />
+              <div class="eco-node-tag">BUILDING PERMITS</div>
+            </div>
+            <div class="eco-node">
+              <img src="../../assets/service-logos/ecedula.png" alt="eCedula" />
+              <div class="eco-node-tag">COMMUNITY TAX</div>
+            </div>
+            <div class="eco-node">
+              <img src="../../assets/service-logos/enews.png" alt="eNews" />
+              <div class="eco-node-tag">MUNICIPAL NEWS</div>
+            </div>
+            <div class="eco-node">
+              <img src="../../assets/service-logos/egovpay.png" alt="eGOVpay" />
+              <div class="eco-node-tag">DIGITAL PAYMENTS</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCENE 09: GRAND FINALE (00:34 - 00:38) -->
+      <section id="scene-09" class="scene-layer">
+        <div class="finale-wrap">
+          <div id="s9-logos" class="finale-logos">
+            <img class="finale-elgu" src="../../assets/official-logos/official_elgu_logo.png" alt="eLGU Logo" />
+          </div>
+          <h1 id="s9-title" class="finale-title">WELCOME TO DIGITAL SABLAYAN</h1>
+          <div id="s9-tagline" class="finale-tagline">ONE GESTURE. FIVE SERVICES. ONE DIGITAL SABLAYAN.</div>
+          <div id="s9-badge" class="finale-badge">OFFICIALLY LAUNCHED</div>
+          <div id="s9-strip" class="finale-services-strip">
+            <span>eLCR</span><span class="sep">&bull;</span>
+            <span>BPCO</span><span class="sep">&bull;</span>
+            <span>eCedula</span><span class="sep">&bull;</span>
+            <span>eNews</span><span class="sep">&bull;</span>
+            <span>eGOVpay</span>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script type="module" src="../scenes/timeline.js"></script>
+</body>
+</html>

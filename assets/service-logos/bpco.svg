@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" width="220" height="220">
+  <defs>
+    <linearGradient id="g2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#59DFD4"/>
+      <stop offset="100%" stop-color="#D4AF37"/>
+    </linearGradient>
+  </defs>
+  <!-- PLACEHOLDER SERVICE MODULE LOGO: BPCO — Replace with official BPCO logo -->
+  <rect x="14" y="14" width="192" height="192" rx="34" fill="#081B30" stroke="url(#g2)" stroke-width="4"/>
+  <polygon points="110,42 164,74 164,166 56,166 56,74" fill="none" stroke="#E8EEF2" stroke-width="3.5" stroke-linejoin="round"/>
+  <line x1="110" y1="42" x2="110" y2="166" stroke="#59DFD4" stroke-width="2.5" opacity="0.85"/>
+  <rect x="74" y="92" width="20" height="20" fill="none" stroke="#59DFD4" stroke-width="2.5"/>
+  <rect x="126" y="92" width="20" height="20" fill="none" stroke="#59DFD4" stroke-width="2.5"/>
+  <rect x="96" y="132" width="28" height="34" fill="none" stroke="#D4AF37" stroke-width="3"/>
+</svg>

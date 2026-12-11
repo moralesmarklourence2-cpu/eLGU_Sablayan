@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" width="220" height="220">
+  <defs>
+    <linearGradient id="g5" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F6DF8E"/>
+      <stop offset="50%" stop-color="#D4AF37"/>
+      <stop offset="100%" stop-color="#59DFD4"/>
+    </linearGradient>
+  </defs>
+  <!-- PLACEHOLDER SERVICE MODULE LOGO: eGOVpay — Replace with official eGOVpay logo -->
+  <rect x="14" y="14" width="192" height="192" rx="34" fill="#081B30" stroke="url(#g5)" stroke-width="4"/>
+  <circle cx="110" cy="110" r="56" fill="none" stroke="#59DFD4" stroke-width="3" stroke-dasharray="10 6"/>
+  <text x="110" y="132" text-anchor="middle" fill="#D4AF37" font-family="Montserrat, Arial, sans-serif" font-size="76" font-weight="800">&#8369;</text>
+</svg>

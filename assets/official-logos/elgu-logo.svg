@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 120" width="360" height="120">
+  <defs>
+    <linearGradient id="elguGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#59DFD4"/>
+      <stop offset="55%" stop-color="#139B9C"/>
+      <stop offset="100%" stop-color="#D4AF37"/>
+    </linearGradient>
+  </defs>
+  <!-- PLACEHOLDER eLGU BRAND MARK — Replace with official DICT / eLGU logo PNG/SVG -->
+  <rect x="6" y="10" width="100" height="100" rx="22" fill="#081B30" stroke="url(#elguGrad)" stroke-width="3.5"/>
+  <circle cx="56" cy="60" r="28" fill="none" stroke="#59DFD4" stroke-width="2.5"/>
+  <path d="M36 60 H76 M56 32 V88 M41 44 Q56 54 71 44 M41 76 Q56 66 71 76" fill="none" stroke="#D4AF37" stroke-width="2" opacity="0.9"/>
+  <text x="126" y="68" fill="#E8EEF2" font-family="Montserrat, Arial, sans-serif" font-size="48" font-weight="800" letter-spacing="2">eLGU</text>
+  <text x="128" y="92" fill="#59DFD4" font-family="JetBrains Mono, monospace" font-size="11" letter-spacing="2.5">DIGITAL GOVERNANCE</text>
+</svg>

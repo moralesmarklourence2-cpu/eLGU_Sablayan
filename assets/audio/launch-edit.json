@@ -1,0 +1,22 @@
+{
+  "music_file": "Avengers quadrilogy title cards The Avengers Age of Ultron Infinity War Endgame.Enhanced HD.mp3",
+  "source_in_sec": 1,
+  "fps": 30,
+  "accent_frames": [
+    157,
+    270,
+    390,
+    510,
+    600,
+    720,
+    840,
+    1024
+  ],
+  "service_end_frames": [
+    360,
+    480,
+    570,
+    720,
+    840
+  ]
+}

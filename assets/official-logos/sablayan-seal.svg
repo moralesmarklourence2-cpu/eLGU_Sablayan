@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+  <defs>
+    <linearGradient id="goldRing" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F6DF8E"/>
+      <stop offset="50%" stop-color="#D4AF37"/>
+      <stop offset="100%" stop-color="#9A7818"/>
+    </linearGradient>
+    <radialGradient id="sealCore" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#12385C"/>
+      <stop offset="100%" stop-color="#05101F"/>
+    </radialGradient>
+  </defs>
+  <!-- PLACEHOLDER MUNICIPAL SEAL — Replace with official Municipality of Sablayan seal PNG/SVG -->
+  <circle cx="120" cy="120" r="110" fill="url(#sealCore)" stroke="url(#goldRing)" stroke-width="5"/>
+  <circle cx="120" cy="120" r="96" fill="none" stroke="#59DFD4" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.7"/>
+  <circle cx="120" cy="120" r="76" fill="none" stroke="url(#goldRing)" stroke-width="2" opacity="0.85"/>
+  <polygon points="120,56 135,96 176,96 143,121 155,160 120,136 85,160 97,121 64,96 105,96" fill="none" stroke="url(#goldRing)" stroke-width="2.5"/>
+  <circle cx="120" cy="114" r="14" fill="#139B9C" opacity="0.85"/>
+  <text x="120" y="186" text-anchor="middle" fill="#E8EEF2" font-family="Montserrat, Arial, sans-serif" font-size="13" font-weight="800" letter-spacing="2.5">SABLAYAN</text>
+  <text x="120" y="201" text-anchor="middle" fill="#59DFD4" font-family="JetBrains Mono, monospace" font-size="8.5" letter-spacing="1.5">OFFICIAL SEAL SLOT</text>
+</svg>
