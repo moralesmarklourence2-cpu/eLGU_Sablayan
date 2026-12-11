@@ -24,6 +24,26 @@ A complete, offline-ready, production-grade interactive digital launch system fo
 | 28.00 s | 34.13 s | Five-service overview | Five service wordmarks around the seal |
 | 34.13 s | 38.00 s | Welcome to Digital Sablayan | Official marks and finale photo hold |
 
+## Set up a fresh clone on Windows
+
+Install Git with Git LFS and Python 3.14 (64-bit). Install Node.js 22.19 or newer if you plan to render the video or run the full test suite. The first setup needs internet access to download the MP4s and dependencies.
+
+```powershell
+git lfs install
+git clone https://github.com/moralesmarklourence2-cpu/eLGU_Sablayan.git
+cd eLGU_Sablayan
+py -3.14 -m venv .\gesture-activation\.venv
+.\gesture-activation\.venv\Scripts\python.exe -m pip install -r requirements.txt
+```
+
+If you cloned before setting up Git LFS, run `git lfs pull` from the project root to download the MP4s.
+
+For rendering and the full test suite, install the locked Node dependencies, including HyperFrames, FFmpeg, and FFprobe.
+
+```powershell
+npm.cmd ci --prefix .\motion-graphics
+```
+
 ## Quick Start (Live Event)
 Double-click **`scripts/start_ceremony.bat`** or run:
 ```powershell
@@ -39,7 +59,14 @@ To test camera-disconnected fallback mode:
 The soundtrack edit and scene cues live in `assets/audio/launch-edit.json`. The artwork is listed in [ASSET_MANIFEST.md](ASSET_MANIFEST.md). Render from the project root using the local tools.
 
 ```powershell
+.\motion-graphics\node_modules\.bin\hyperframes.cmd browser ensure
 powershell -ExecutionPolicy Bypass -File .\scripts\render_all.ps1
+```
+
+The `browser ensure` command locates or downloads Chrome for HyperFrames. To check the setup and existing media without rerendering, run:
+
+```powershell
+.\gesture-activation\.venv\Scripts\python.exe -m pytest -v tests
 ```
 
 ## Key Documents
